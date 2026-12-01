@@ -21,6 +21,15 @@ export interface TermSummaryDto {
   requiresReconsent?: boolean;
 }
 
+export interface TermVariableDto {
+  key: string;
+  label: string;
+  type: string;
+  required: boolean;
+  defaultValue?: string;
+  tooltip?: string;
+}
+
 export interface RenderedTermDto {
   templateId: string;
   slug: string;
@@ -34,6 +43,7 @@ export interface RenderedTermDto {
   renderedContent: string;
   contentHash: string;
   algorithm: 'SHA-256';
+  variables?: TermVariableDto[];
 }
 
 export interface RenderTermPayload {
